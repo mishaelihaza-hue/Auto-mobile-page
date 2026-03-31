@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | AutoLux Motors</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #1f2933;
+  --card: #323f4b;
+  --text: #e4e7eb;
+  --accent: #9aa5b1;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* NAV */
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #111;
+}
+
+nav h1 {
+  color: var(--accent);
+}
+
+/* NAV LINKS */
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 20px;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text);
+  position: relative;
+  transition: 0.3s;
+}
+
+/* HOVER EFFECT */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  width: 0%;
+  height: 2px;
+  left: 0;
+  bottom: -5px;
+  background: var(--accent);
+  transition: 0.3s;
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(to right, #111, #323f4b);
+}
+
+.hero h2 span {
+  color: var(--accent);
+}
+
+/* CONTACT SECTION */
+.container {
+  max-width: 800px;
+  margin: auto;
+  padding: 3rem 2rem;
+}
+
+/* CARD */
+.card {
+  background: var(--card);
+  padding: 2rem;
+  border-radius: 12px;
+  transition: 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+/* GLOW EFFECT */
+.card::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  background: radial-gradient(circle, var(--accent), transparent);
+  top: -50%;
+  left: -50%;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.card:hover::before {
+  opacity: 0.15;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.01);
+}
+
+.card h3 {
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+
+/* INFO */
+.info p {
+  margin: 10px 0;
+}
+
+/* FORM */
+form {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 10px;
+  border: none;
+  border-radius: 6px;
+  outline: none;
+}
+
+button {
+  padding: 10px;
+  border: none;
+  background: var(--accent);
+  color: #000;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: 0.3s;
+}
+
+button:hover {
+  opacity: 0.8;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 1rem;
+  background: #111;
+  opacity: 0.7;
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+  <h1>AutoLux</h1>
+
+  <ul class="nav-links">
+    <li><a href="index.html">Home</a></li>
+    <li><a href="About us.html">About</a></li>
+    <li><a href="Contact us.html">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h2>Contact <span>AutoLux</span></h2>
+  <p>We’d love to hear from you</p>
+</section>
+
+<!-- CONTACT -->
+<div class="container">
+
+  <div class="card">
+
+    <h3>Get in Touch</h3>
+
+    <div class="info">
+      <p><strong>Phone:</strong> +234 8058527928</p>
+      <p><strong>Email:</strong> contact@autolux.com</p>
+      <p><strong>Address:</strong> Abuja, Nigeria</p>
+    </div>
+
+    <!-- FORM -->
+    <form>
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea rows="4" placeholder="Your Message"></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2026 AutoLux Motors</p>
+</footer>
+
+</body>
+</html>
