@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Contact | AutoLux Motors</title>
 
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
 <style>
@@ -15,174 +17,126 @@
   --accent: #9aa5b1;
 }
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: "Poppins", sans-serif;
-}
-
 body {
   background: var(--bg);
   color: var(--text);
+  font-family: "Poppins", sans-serif;
 }
 
 /* NAV */
-nav {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  background: #111;
+.navbar {
+  background: #111 !important;
 }
 
-nav h1 {
-  color: var(--accent);
+.navbar-brand {
+  color: var(--accent) !important;
 }
 
-/* NAV LINKS */
-.nav-links {
-  display: flex;
-  list-style: none;
-  gap: 20px;
-}
-
-.nav-links a {
-  text-decoration: none;
-  color: var(--text);
+.nav-link {
+  color: var(--text) !important;
   position: relative;
-  transition: 0.3s;
 }
 
-/* HOVER EFFECT */
-.nav-links a::after {
+.nav-link::after {
   content: "";
-  position: absolute;
   width: 0%;
   height: 2px;
-  left: 0;
-  bottom: -5px;
   background: var(--accent);
+  position: absolute;
+  left: 0;
+  bottom: -4px;
   transition: 0.3s;
 }
 
-.nav-links a:hover::after {
+.nav-link:hover::after {
   width: 100%;
 }
 
-.nav-links a:hover {
-  color: var(--accent);
+.nav-link:hover {
+  color: var(--accent) !important;
+}
+
+/* DROPDOWN */
+.dropdown-menu {
+  background: var(--card);
+}
+
+.dropdown-item {
+  color: var(--text);
+}
+
+.dropdown-item:hover {
+  background: var(--accent);
+  color: #000;
 }
 
 /* HERO */
 .hero {
   text-align: center;
-  padding: 3rem 2rem;
+  padding: 4rem 1rem;
   background: linear-gradient(to right, #111, #323f4b);
 }
 
-.hero h2 span {
+.hero span {
   color: var(--accent);
-}
-
-/* CONTACT SECTION */
-.container {
-  max-width: 800px;
-  margin: auto;
-  padding: 3rem 2rem;
 }
 
 /* CARD */
-.card {
+.card-custom {
   background: var(--card);
-  padding: 2rem;
   border-radius: 12px;
-  transition: 0.3s;
-  position: relative;
-  overflow: hidden;
-}
-
-/* GLOW EFFECT */
-.card::before {
-  content: "";
-  position: absolute;
-  width: 150%;
-  height: 150%;
-  background: radial-gradient(circle, var(--accent), transparent);
-  top: -50%;
-  left: -50%;
-  opacity: 0;
-  transition: 0.4s;
-}
-
-.card:hover::before {
-  opacity: 0.15;
-}
-
-.card:hover {
-  transform: translateY(-8px) scale(1.01);
-}
-
-.card h3 {
-  color: var(--accent);
-  margin-bottom: 1rem;
-}
-
-/* INFO */
-.info p {
-  margin: 10px 0;
-}
-
-/* FORM */
-form {
-  margin-top: 2rem;
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-
-input, textarea {
-  padding: 10px;
-  border: none;
-  border-radius: 6px;
-  outline: none;
-}
-
-button {
-  padding: 10px;
-  border: none;
-  background: var(--accent);
-  color: #000;
-  cursor: pointer;
-  border-radius: 6px;
+  padding: 2rem;
   transition: 0.3s;
 }
 
-button:hover {
-  opacity: 0.8;
-}
-
-/* FOOTER */
-footer {
-  text-align: center;
-  padding: 1rem;
-  background: #111;
-  opacity: 0.7;
+.card-custom:hover {
+  transform: translateY(-8px);
 }
 </style>
 </head>
 
 <body>
 
-<!-- NAV -->
-<nav>
-  <h1>AutoLux</h1>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
 
-  <ul class="nav-links">
-    <li><a href="index.html">Home</a></li>
-    <li><a href="About us.html">About</a></li>
-    <li><a href="Contact us.html">Contact</a></li>
-  </ul>
+    <a class="navbar-brand" href="#">AutoLux</a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto">
+
+        <li class="nav-item">
+          <a class="nav-link" href="index.html">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="about.html">About</a>
+        </li>
+
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown">
+            Models
+          </a>
+          <ul class="dropdown-menu">
+            <li><a class="dropdown-item" href="#">Sport Series</a></li>
+            <li><a class="dropdown-item" href="#">SUV Range</a></li>
+            <li><a class="dropdown-item" href="#">Electric Line</a></li>
+          </ul>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="contact.html">Contact</a>
+        </li>
+
+      </ul>
+    </div>
+
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -192,34 +146,47 @@ footer {
 </section>
 
 <!-- CONTACT -->
-<div class="container">
+<section class="container my-5">
+  <div class="row g-4">
 
-  <div class="card">
-
-    <h3>Get in Touch</h3>
-
-    <div class="info">
-      <p><strong>Phone:</strong> +234 8058527928</p>
-      <p><strong>Email:</strong> contact@autolux.com</p>
-      <p><strong>Address:</strong> Abuja, Nigeria</p>
+    <!-- INFO -->
+    <div class="col-md-5">
+      <div class="card-custom">
+        <h3>Contact Info</h3>
+        <p><strong>Phone:</strong> +234 800 000 0000</p>
+        <p><strong>Email:</strong> contact@autolux.com</p>
+        <p><strong>Location:</strong> Abuja, Nigeria</p>
+      </div>
     </div>
 
     <!-- FORM -->
-    <form>
-      <input type="text" placeholder="Your Name" required>
-      <input type="email" placeholder="Your Email" required>
-      <textarea rows="4" placeholder="Your Message"></textarea>
-      <button type="submit">Send Message</button>
-    </form>
+    <div class="col-md-7">
+      <div class="card-custom">
+        <h3>Send Message</h3>
+
+        <form>
+          <div class="mb-3">
+            <input type="text" class="form-control" placeholder="Your Name" required>
+          </div>
+
+          <div class="mb-3">
+            <input type="email" class="form-control" placeholder="Your Email" required>
+          </div>
+
+          <div class="mb-3">
+            <textarea class="form-control" rows="4" placeholder="Your Message"></textarea>
+          </div>
+
+          <button class="btn btn-light w-100">Send Message</button>
+        </form>
+
+      </div>
+    </div>
 
   </div>
+</section>
 
-</div>
-
-<!-- FOOTER -->
-<footer>
-  <p>© 2026 AutoLux Motors</p>
-</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

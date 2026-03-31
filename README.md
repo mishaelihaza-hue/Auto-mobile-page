@@ -32,10 +32,9 @@ AutoLux/
 ├── index.html        # Home Page
 ├── about.html        # About Page
 ├── contact.html      # Contact Page
-│
-└── assets/ (optional)
-    ├── css/
-    ├── images/
+├── Our services.html # Services Page
+├── gallery page.html # Gallery Page
+├── css/
 
 ## How to Run
 
